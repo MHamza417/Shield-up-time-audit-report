@@ -1,4 +1,4 @@
-const API_URL = (import.meta.env.VITE_API_URL ?? 'https://shield-up-time-watch.onrender.com').replace(/\/$/, '')
+const API_URL = (import.meta.env.VITE_API_URL ?? 'https://shield-up-time-audit-report.onrender.com').replace(/\/$/, '')
 const AUDIT_API_URL = (import.meta.env.VITE_AUDIT_API_URL ?? 'http://localhost:8000').replace(/\/$/, '')
 const TOKEN_KEY = 'uw_token'
 const ROLE_KEY = 'uw_role'
