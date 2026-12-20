@@ -4,6 +4,6 @@
       "source": "/api/:path*",
       "destination": "https://shield-up-time-audit-report.onrender.com/api/:path*"
     },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
