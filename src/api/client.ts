@@ -42,7 +42,7 @@ export async function auditBlob(path: string): Promise<Blob> {
   try {
     res = await fetch(AUDIT_API_URL + path, { headers })
   } catch {
-    throw new ApiError(0, 'Cannot reach the server. It may be starting up — try again in a few seconds.')
+    throw new ApiError(0, 'Cannot reach the server. It may be starting up. Try again in a few seconds.')
   }
 
   if (res.status === 401) {
@@ -74,7 +74,7 @@ async function request<T>(
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
     })
   } catch {
-    throw new ApiError(0, 'Cannot reach the server. It may be starting up — try again in a few seconds.')
+    throw new ApiError(0, 'Cannot reach the server. It may be starting up. Try again in a few seconds.')
   }
 
   if (res.status === 401 && path !== '/api/auth/login') {
