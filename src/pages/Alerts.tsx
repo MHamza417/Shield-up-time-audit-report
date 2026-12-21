@@ -51,8 +51,8 @@ export default function Alerts() {
       </div>
 
       {providers && !providers.email && (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-          Email sending is not configured on the server yet. Set <code>SMTP_USER</code>, <code>SMTP_PASS</code> and <code>ALERT_FROM_EMAIL</code> for your SMTP provider in the backend environment.
+        <div role="status" className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+          Email alerts are currently disabled. Configure an SMTP provider on the server to enable email delivery.
         </div>
       )}
       <ErrorBox message={ch.error} />
