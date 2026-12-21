@@ -5,7 +5,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://shield-up-time-audit-report.onrender.com/api/:path*"
+      "destination": "https://shield-up-time-audit-report-1.onrender.com/api/:path*"
     },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
