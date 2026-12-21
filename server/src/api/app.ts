@@ -18,9 +18,14 @@ export function createApp() {
   app.disable('x-powered-by');
   app.use(helmet());
 
-  const allowed = env.FRONTEND_URL.split(',').map((s) => s.trim().replace(/\/$/, ''));
+  const allowed = new Set([
+    ...env.FRONTEND_URL.split(',').map((s) => s.trim().replace(/\/$/, '')),
+    'https://shield-up-time-audit-report-qrjd.vercel.app',
+  ]);
+  const isTrustedVercelPreview = (origin: string) =>
+    /^https:\/\/shield-up-time-audit-report-qrjd-[a-z0-9-]+-m-hamza2\.vercel\.app$/i.test(origin);
   app.use(cors({
-    origin: (origin, cb) => cb(null, !origin || allowed.includes(origin)),
+    origin: (origin, cb) => cb(null, !origin || allowed.has(origin) || isTrustedVercelPreview(origin)),
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     maxAge: 600,

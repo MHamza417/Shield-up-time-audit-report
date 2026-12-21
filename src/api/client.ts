@@ -1,7 +1,12 @@
 const API_URL = (
   import.meta.env.DEV ? (import.meta.env.VITE_API_URL ?? '') : ''
 ).replace(/\/$/, '')
-const AUDIT_API_URL = (import.meta.env.VITE_AUDIT_API_URL ?? 'http://localhost:8000').replace(/\/$/, '')
+const configuredAuditApiUrl = (import.meta.env.VITE_AUDIT_API_URL ?? '').trim()
+const AUDIT_API_URL = (
+  import.meta.env.DEV
+    ? configuredAuditApiUrl
+    : isLocalApiUrl(configuredAuditApiUrl) ? '' : configuredAuditApiUrl
+).replace(/\/$/, '')
 const TOKEN_KEY = 'uw_token'
 const ROLE_KEY = 'uw_role'
 
@@ -28,15 +33,32 @@ export class ApiError extends Error {
   }
 }
 
+function isLocalApiUrl(value: string): boolean {
+  try {
+    const hostname = new URL(value).hostname.replace(/^\[|\]$/g, '')
+    return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1'
+  } catch {
+    return false
+  }
+}
+
+function requireAuditApi(): void {
+  if (!AUDIT_API_URL) {
+    throw new ApiError(0, 'The production Audit API URL is not configured. Deploy the Python Audit API and set VITE_AUDIT_API_URL.')
+  }
+}
+
 export async function api<T>(path: string, options: { method?: string; body?: unknown } = {}): Promise<T> {
   return request<T>(API_URL, path, options)
 }
 
 export async function auditApi<T>(path: string, options: { method?: string; body?: unknown } = {}): Promise<T> {
+  requireAuditApi()
   return request<T>(AUDIT_API_URL, path, options)
 }
 
 export async function auditBlob(path: string): Promise<Blob> {
+  requireAuditApi()
   const headers: Record<string, string> = {}
   if (auth.token) headers.Authorization = `Bearer ${auth.token}`
 
